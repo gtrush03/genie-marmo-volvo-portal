@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>The Portal — A bi-continental membership concept</title>
+  <meta name="description" content="A concept: a recurring Volvo membership that lets owners shuttle their car between the US and Gothenburg on demand.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="The Portal — A bi-continental membership concept">
+  <meta property="og:description" content="A concept: a recurring Volvo membership that lets owners shuttle their car between the US and Gothenburg on demand.">
+  <meta property="og:image" content="/assets/hero.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/assets/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,18..48,400;0,18..48,500;1,18..48,400;1,18..48,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #f4f1ec;
+      --bg1: #fbfbf9;
+      --bg2: #ffffff;
+      --ink0: #0f1419;
+      --ink1: #313539;
+      --ink-mute: #767778;
+      --line: #d2d0cc;
+      --line-strong: #afafad;
+      --accent: #1c4b7a;
+      --accent-soft: #9eafbe;
+      --display: 'Newsreader', 'Times New Roman', serif;
+      --body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(16px, 0.45vw + 14px, 18px);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+    .narrow { max-width: 720px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .medium { max-width: 980px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+
+    /* ─── nav ─────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 18px clamp(20px, 4vw, 40px);
+      display: flex; justify-content: space-between; align-items: center;
+      backdrop-filter: blur(14px) saturate(1.05);
+      -webkit-backdrop-filter: blur(14px) saturate(1.05);
+      background: color-mix(in srgb, var(--bg0) 70%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+    }
+    nav .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: var(--body); font-weight: 600; color: var(--ink0);
+      text-decoration: none; font-size: 14px; letter-spacing: -0.005em;
+    }
+    nav .brand .arc { width: 28px; height: 16px; }
+    nav .brand .arc path { fill: none; stroke: var(--accent); stroke-width: 1.2; }
+    nav .meta {
+      display: none;
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--ink-mute);
+    }
+    @media (min-width: 720px) { nav .meta { display: flex; gap: 28px; } }
+    nav .meta a { text-decoration: none; }
+    nav .meta a:hover { color: var(--accent); }
+
+    /* ─── hero ────────────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 0 clamp(56px, 9vw, 110px);
+      overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 40%;
+    }
+    .hero-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, color-mix(in srgb, var(--bg0) 45%, transparent) 0%, transparent 30%, transparent 55%, color-mix(in srgb, var(--bg0) 75%, transparent) 90%, var(--bg0) 100%);
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      padding: 0 clamp(20px, 4vw, 40px);
+      max-width: 1240px; margin: 0 auto; width: 100%;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--ink0);
+      padding: 7px 14px 7px 10px;
+      background: color-mix(in srgb, var(--bg0) 85%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+    .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(46px, 8.5vw, 116px);
+      line-height: 0.95;
+      letter-spacing: -0.028em;
+      font-weight: 400;
+      margin-top: 36px;
+      max-width: 16ch;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--accent);
+      font-weight: 500;
+    }
+    .hero .lede {
+      color: var(--ink1);
+      margin-top: 32px;
+      font-size: clamp(17px, 0.5vw + 14px, 21px);
+      max-width: 56ch;
+      line-height: 1.55;
+    }
+    .hero .lede strong { color: var(--ink0); font-weight: 500; }
+    .hero .badge {
+      margin-top: 28px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 10.5px;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .hero .badge svg { width: 14px; height: 14px; }
+
+    /* ─── shared section ─────────────────────────────────────────────── */
+    section.chapter, section.feature {
+      padding: clamp(96px, 13vw, 168px) 0;
+      position: relative;
+    }
+    .num {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--accent);
+      display: inline-flex; align-items: center; gap: 14px;
+    }
+    .num::before {
+      content: ""; display: inline-block;
+      width: 28px; height: 1px; background: var(--accent);
+    }
+    h2 {
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(34px, 5.2vw, 62px);
+      line-height: 1.04; letter-spacing: -0.025em;
+      margin: 28px 0 0;
+    }
+    h2 em { font-style: italic; color: var(--accent); font-weight: 500; }
+    .lead-p {
+      font-family: var(--display);
+      font-size: clamp(20px, 1.2vw + 14px, 26px);
+      line-height: 1.45; letter-spacing: -0.008em;
+      color: var(--ink1); margin-top: 36px;
+      font-weight: 400;
+    }
+    p.body-p {
+      margin-top: 24px; color: var(--ink1);
+      font-size: clamp(16px, 0.3vw + 14px, 18px);
+      line-height: 1.7;
+    }
+
+    /* ─── manifesto (01) ─────────────────────────────────────────────── */
+    .manifesto { background: var(--bg0); }
+    .manifesto .lines {
+      margin-top: 56px;
+      display: grid; gap: 24px;
+    }
+    .manifesto .lines p {
+      font-family: var(--display);
+      font-size: clamp(22px, 1.6vw + 14px, 32px);
+      line-height: 1.32; letter-spacing: -0.012em;
+      color: var(--ink0);
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      max-width: 26ch;
+    }
+    .manifesto .lines p:first-child { padding-top: 0; border-top: none; }
+    .manifesto .lines p em { font-style: italic; color: var(--accent); }
+
+    /* ─── pillars (02) ───────────────────────────────────────────────── */
+    .pillars { background: var(--bg1); border-top: 1px solid var(--line); }
+    .pillars-grid {
+      margin-top: 64px;
+      display: grid; gap: 0;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line);
+    }
+    @media (min-width: 760px) {
+      .pillars-grid { grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    }
+    .pillar {
+      padding: 36px 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 760px) {
+      .pillar { border-bottom: none; border-right: 1px solid var(--line); }
+      .pillar:last-child { border-right: none; }
+    }
+    .pillar .label {
+      font-family: var(--mono); font-size: 10.5px;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .pillar .value {
+      margin-top: 18px;
+      font-family: var(--display); font-style: italic;
+      font-size: clamp(20px, 1.2vw + 14px, 26px);
+      line-height: 1.3;
+      color: var(--ink0);
+    }
+    .pillar.is-portal .value { color: var(--accent); font-style: normal; font-weight: 500; }
+
+    /* ─── how-it-works (03) ──────────────────────────────────────────── */
+    .how { position: relative; overflow: hidden; }
+    .how .intro-row {
+      display: grid; gap: 56px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 880px) {
+      .how .intro-row { grid-template-columns: 1.1fr 1fr; gap: 96px; align-items: end; }
+    }
+    .how .map-img {
+      width: 100%; aspect-ratio: 16 / 9;
+      object-fit: cover; object-position: center;
+      border: 1px solid var(--line);
+      background: var(--bg1);
+    }
+    .how .steps {
+      margin-top: 80px;
+      display: grid; gap: 0;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line);
+    }
+    @media (min-width: 720px) { .how .steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1080px) { .how .steps { grid-template-columns: repeat(3, 1fr); } }
+    .step {
+      padding: 36px 28px;
+      border-bottom: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .step:nth-child(odd) { border-right: 1px solid var(--line); }
+      .step { min-height: 220px; }
+    }
+    @media (min-width: 1080px) {
+      .step { border-right: 1px solid var(--line); }
+      .step:nth-child(odd) { border-right: 1px solid var(--line); }
+      .step:nth-child(3n) { border-right: none; }
+    }
+    .step .roman {
+      font-family: var(--display); font-style: italic;
+      font-size: 28px; color: var(--accent); line-height: 1;
+    }
+    .step h3 {
+      font-family: var(--display); font-weight: 400;
+      font-size: 24px; letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    .step p {
+      color: var(--ink1); font-size: 15.5px; line-height: 1.6;
+    }
+
+    /* ─── spec-table (04) ────────────────────────────────────────────── */
+    .specs { background: var(--bg0); border-top: 1px solid var(--line); }
+    .specs .layout {
+      display: grid; gap: 64px;
+      grid-template-columns: 1fr;
+      margin-top: 64px;
+    }
+    @media (min-width: 880px) {
+      .specs .layout { grid-template-columns: 1fr 1fr; gap: 96px; align-items: start; }
+    }
+    .specs .photo {
+      aspect-ratio: 4 / 5;
+      background: var(--bg1);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .specs .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .spec-table {
+      width: 100%; border-collapse: collapse;
+      border-top: 1px solid var(--line);
+    }
+    .spec-table tr { border-bottom: 1px solid var(--line); }
+    .spec-table td {
+      padding: 22px 0;
+      vertical-align: top;
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+    .spec-table td.label {
+      width: 40%;
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      padding-right: 24px;
+    }
+    .spec-table td.val {
+      color: var(--ink0);
+    }
+    .specs .footnote {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--ink-mute);
+      margin-top: 32px; line-height: 1.8;
+    }
+
+    /* ─── arrival list-grid (05) ─────────────────────────────────────── */
+    .arrival { background: var(--ink0); color: var(--bg0); border-top: 1px solid var(--ink0); }
+    .arrival .num { color: var(--accent-soft); }
+    .arrival .num::before { background: var(--accent-soft); }
+    .arrival h2 { color: var(--bg0); }
+    .arrival h2 em { color: var(--accent-soft); }
+    .arrival .lead-p { color: color-mix(in srgb, var(--bg0) 70%, transparent); }
+    .arrival-grid {
+      margin-top: 80px;
+      display: grid; gap: 0;
+      grid-template-columns: 1fr;
+      border-top: 1px solid color-mix(in srgb, var(--bg0) 14%, transparent);
+    }
+    @media (min-width: 760px) { .arrival-grid { grid-template-columns: repeat(2, 1fr); } }
+    .arrival-item {
+      padding: 40px 32px;
+      border-bottom: 1px solid color-mix(in srgb, var(--bg0) 14%, transparent);
+    }
+    @media (min-width: 760px) {
+      .arrival-item:nth-child(odd) { border-right: 1px solid color-mix(in srgb, var(--bg0) 14%, transparent); }
+    }
+    .arrival-item h3 {
+      font-family: var(--display); font-style: italic; font-weight: 400;
+      font-size: clamp(22px, 1.4vw + 14px, 28px);
+      letter-spacing: -0.012em;
+      color: var(--bg0);
+    }
+    .arrival-item p {
+      margin-top: 16px;
+      color: color-mix(in srgb, var(--bg0) 72%, transparent);
+      font-size: 15.5px; line-height: 1.65;
+    }
+
+    /* ─── pull-quote (06) ────────────────────────────────────────────── */
+    .pull {
+      padding: clamp(120px, 16vw, 200px) 0;
+      background: var(--bg1);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .pull .num { color: var(--accent); margin-bottom: 28px; display: block; max-width: 720px; margin-left: auto; margin-right: auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .pull blockquote {
+      font-family: var(--display);
+      font-weight: 400; font-style: italic;
+      font-size: clamp(38px, 6.2vw, 88px);
+      line-height: 1.02; letter-spacing: -0.028em;
+      max-width: 14ch; margin: 0 auto;
+      text-align: left;
+      color: var(--ink0);
+      padding: 0 clamp(20px, 4vw, 32px);
+    }
+    .pull blockquote em { color: var(--accent); font-style: normal; font-weight: 500; }
+    .pull .credit {
+      margin: 40px auto 0;
+      max-width: 56ch;
+      padding: 0 clamp(20px, 4vw, 32px);
+      font-family: var(--body);
+      font-size: 16px; line-height: 1.65; color: var(--ink1);
+    }
+
+    /* ─── detail strip ───────────────────────────────────────────────── */
+    .detail-strip {
+      display: grid; gap: 0;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 880px) {
+      .detail-strip { grid-template-columns: 1fr 1fr; min-height: 60vh; }
+    }
+    .detail-strip .img { aspect-ratio: 1/1; overflow: hidden; background: var(--bg1); }
+    @media (min-width: 880px) { .detail-strip .img { aspect-ratio: auto; } }
+    .detail-strip .img img { width: 100%; height: 100%; object-fit: cover; }
+    .detail-strip .copy {
+      padding: clamp(56px, 8vw, 96px) clamp(28px, 6vw, 80px);
+      display: flex; flex-direction: column; justify-content: center;
+      background: var(--bg0);
+    }
+    .detail-strip .num { color: var(--accent); }
+    .detail-strip h3 {
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(28px, 3vw + 14px, 44px);
+      line-height: 1.1; letter-spacing: -0.02em;
+      margin-top: 24px;
+    }
+    .detail-strip h3 em { font-style: italic; color: var(--accent); }
+    .detail-strip p { margin-top: 24px; color: var(--ink1); line-height: 1.7; max-width: 44ch; }
+
+    /* ─── cta-band (07) ──────────────────────────────────────────────── */
+    .cta {
+      padding: clamp(110px, 14vw, 180px) 0;
+      text-align: center;
+      background: var(--bg0);
+    }
+    .cta .num { color: var(--accent); margin-left: auto; margin-right: auto; }
+    .cta h2 {
+      max-width: 22ch; margin-left: auto; margin-right: auto;
+    }
+    .cta p {
+      max-width: 52ch; margin: 32px auto 0;
+      color: var(--ink1); line-height: 1.7;
+    }
+    .cta-buttons {
+      margin-top: 48px;
+      display: flex; gap: 14px; justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 52px; padding: 0 26px;
+      font-family: var(--body); font-weight: 500; font-size: 14.5px;
+      letter-spacing: 0.005em;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg0); border: 1px solid var(--accent); }
+    .btn-primary:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--accent) 88%, var(--ink0)); }
+    .btn-ghost {
+      background: transparent; color: var(--ink0);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-ghost:hover { border-color: var(--ink0); background: color-mix(in srgb, var(--ink0) 5%, transparent); }
+    .arr { transition: transform .25s ease; }
+    .btn:hover .arr { transform: translateX(3px); }
+
+    /* ─── footer ─────────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 56px 0 96px;
+      background: var(--bg0);
+    }
+    footer .row {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      gap: 28px; align-items: flex-start;
+    }
+    footer .col-brand {
+      display: flex; flex-direction: column; gap: 12px;
+      max-width: 38ch;
+    }
+    footer .col-brand .arc { width: 36px; height: 18px; }
+    footer .col-brand .arc path { fill: none; stroke: var(--accent); stroke-width: 1.2; }
+    footer .col-brand .tag {
+      font-family: var(--body); font-size: 14px; color: var(--ink1);
+      line-height: 1.55;
+    }
+    footer .colophon {
+      font-family: var(--mono); font-size: 10.5px;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-mute); line-height: 1.9;
+    }
+    footer .colophon a { color: var(--ink-mute); }
+    footer .colophon a:hover { color: var(--accent); }
+    footer .made {
+      font-family: var(--mono); font-size: 10.5px;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+
+    /* ─── micro details / arc motif ──────────────────────────────────── */
+    .arc-divider {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 40px);
+      display: flex; justify-content: center;
+    }
+    .arc-divider svg { width: 100%; max-width: 480px; height: 28px; }
+    .arc-divider svg path { fill: none; stroke: var(--accent); stroke-width: 1.1; }
+    .arc-divider svg circle { fill: var(--accent); }
+
+    /* ─── motion ─────────────────────────────────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(28px); animation: reveal .8s ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+      @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand">
+    <svg class="arc" viewBox="0 0 28 16" aria-hidden="true">
+      <circle cx="3" cy="13" r="1.6"/>
+      <circle cx="25" cy="13" r="1.6"/>
+      <path d="M3 13 Q 14 -3, 25 13" />
+    </svg>
+    The Portal
+  </a>
+  <div class="meta">
+    <a href="#how">How it works</a>
+    <a href="#membership">Membership</a>
+    <a href="#interest">Register interest</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="/assets/hero.jpg" alt="An estate wagon parked on a coastal Swedish road at dawn, fog over granite cliffs">
+  </div>
+  <div class="hero-inner">
+    <span class="kicker"><span class="dot"></span>A concept · Bi-continental membership</span>
+    <h1>Your car.<br><em>Both sides</em><br>of the Atlantic.</h1>
+    <p class="lede"><strong>The Portal</strong> is a concept proposal: a recurring membership for Volvo owners that turns the existing Overseas Delivery trip into ongoing round-trip access between the US and Gothenburg — your own car waiting on the other side.</p>
+    <span class="badge">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+        <circle cx="7" cy="7" r="6"/><path d="M4 7 L10 7"/>
+      </svg>
+      Not affiliated with Volvo Cars · Speculative work
+    </span>
+  </div>
+</section>
+
+<!-- ─── 01 MANIFESTO ─────────────────────────────────────────────────── -->
+<section class="chapter manifesto reveal">
+  <div class="narrow">
+    <span class="num">i — Premise</span>
+    <h2>Long-term parking is a <em>failure of imagination</em>.</h2>
+    <div class="lines">
+      <p>You fly to Sweden. Your Volvo sits in a lot in New Jersey.</p>
+      <p>On the other side, a rental waits. A car that is not yours.</p>
+      <p>The Portal closes that loop. <em>One car. Two continents. On call.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── arc divider ──────────────────────────────────────────────────── -->
+<div class="arc-divider" aria-hidden="true">
+  <svg viewBox="0 0 480 28">
+    <circle cx="6" cy="22" r="3"/>
+    <circle cx="474" cy="22" r="3"/>
+    <path d="M6 22 Q 240 -10, 474 22"/>
+  </svg>
+</div>
+
+<!-- ─── 02 EXISTING PROGRAM / PILLARS ───────────────────────────────── -->
+<section class="chapter pillars reveal">
+  <div class="medium">
+    <span class="num">ii — The existing program</span>
+    <h2>Volvo already <em>flies you</em> to Gothenburg.</h2>
+    <p class="lead-p">Through the Overseas Delivery program, Volvo covers round-trip airfare for two, a hotel stay, a factory tour, temporary European registration, and shipment of your new car back to your US retailer. The Portal is the next step. Make the trip recurring.</p>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <span class="label">Today</span>
+        <p class="value">One-time pickup. A single trip. Then the car comes home for good.</p>
+      </div>
+      <div class="pillar is-portal">
+        <span class="label">The Portal — proposed</span>
+        <p class="value">Recurring access. The same car waiting on arrival, in Gothenburg or in the US.</p>
+      </div>
+      <div class="pillar">
+        <span class="label">Coverage — concept</span>
+        <p class="value">Round-trip shipping windows, insurance, temporary registration. All included.</p>
+      </div>
+    </div>
+    <p class="body-p" style="margin-top:48px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);">Existing program details referenced from <a href="https://www.volvocars.com/us/l/osd-tourist/" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">volvocars.com/us/l/osd-tourist</a></p>
+  </div>
+</section>
+
+<!-- ─── 03 HOW IT WORKS ─────────────────────────────────────────────── -->
+<section class="chapter how reveal" id="how">
+  <div class="wrap">
+    <div class="intro-row">
+      <div>
+        <span class="num">iii — How it works</span>
+        <h2>Step through the <em>Portal</em>.</h2>
+        <p class="lead-p">Members schedule a transit window, drop the car at a US Portal point, fly to Gothenburg on premium-cabin partner airlines, and collect the same car at World of Volvo. Reverse the loop when you are ready to come home.</p>
+      </div>
+      <img class="map-img" src="/assets/section-3.jpg" alt="Editorial map showing an arc connecting an east-coast US port to Gothenburg">
+    </div>
+    <div class="steps">
+      <article class="step"><span class="roman">i.</span><h3>Schedule</h3><p>Pick a window. Six weeks out, minimum. Both legs booked together.</p></article>
+      <article class="step"><span class="roman">ii.</span><h3>Drop</h3><p>Hand the keys at your US Portal point. A coastal terminal, not a long-term lot.</p></article>
+      <article class="step"><span class="roman">iii.</span><h3>Fly</h3><p>Round-trip seats for two, premium cabin, on partner airline routes from your nearest hub.</p></article>
+      <article class="step"><span class="roman">iv.</span><h3>Collect</h3><p>Same car. Different continent. World of Volvo, Gothenburg. Cleaned, fueled, plated.</p></article>
+      <article class="step"><span class="roman">v.</span><h3>Drive</h3><p>Europe is open. Six months on temporary European registration, with insurance bundled.</p></article>
+      <article class="step"><span class="roman">vi.</span><h3>Return</h3><p>Drop in Gothenburg or at an authorized European port. Reverse the loop home.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 04 SPEC TABLE / WHAT'S INCLUDED ─────────────────────────────── -->
+<section class="chapter specs reveal" id="membership">
+  <div class="wrap">
+    <div class="layout">
+      <div>
+        <div class="photo"><img src="/assets/section-2.jpg" alt="A modern Scandinavian car delivery hall, pale timber slatted ceiling, polished concrete floor"></div>
+      </div>
+      <div>
+        <span class="num">iv — Membership</span>
+        <h2><em>What's</em> included.</h2>
+        <p class="lead-p">A speculative outline. The figures below are placeholders for the concept — annual cap, pricing, and tier structure are open questions.</p>
+        <table class="spec-table">
+          <tr><td class="label">Eligibility</td><td class="val">Any new Volvo purchase from a participating US retailer qualifies the owner for membership. Tier structure to be defined.</td></tr>
+          <tr><td class="label">Annual transits</td><td class="val">Two round-trips per membership year, with optional add-on transits at a member rate. <em style="color:var(--ink-mute);font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;">tbd</em></td></tr>
+          <tr><td class="label">Airfare</td><td class="val">Two seats per transit, premium cabin, on partner airlines from designated US hubs to Gothenburg-Landvetter.</td></tr>
+          <tr><td class="label">Hotel on arrival</td><td class="val">Gothenburg city-center accommodation included for the first nights of each transit.</td></tr>
+          <tr><td class="label">European registration</td><td class="val">Temporary European plates and insurance for the duration of each visit. Up to six months per transit.</td></tr>
+          <tr><td class="label">Pricing</td><td class="val">Annual fee not yet defined. The concept assumes a per-year membership, paid once. <em style="color:var(--ink-mute);font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;">tbd</em></td></tr>
+        </table>
+        <p class="footnote">All line items are speculative · Subject to a formal program proposal · 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 05 ON ARRIVAL ───────────────────────────────────────────────── -->
+<section class="chapter arrival reveal">
+  <div class="medium">
+    <span class="num">v — On arrival</span>
+    <h2>What waits at <em>World of Volvo</em>.</h2>
+    <p class="lead-p">A delivery centre that is already designed for arrival. The Portal extends what is there.</p>
+    <div class="arrival-grid">
+      <div class="arrival-item">
+        <h3>Your car</h3>
+        <p>Cleaned, fueled, ready at the Factory Delivery Centre. Keys handed over by a delivery specialist, not a kiosk.</p>
+      </div>
+      <div class="arrival-item">
+        <h3>The exhibition</h3>
+        <p>A rotating gallery of Volvo's design history, open to members and their guests during each transit window.</p>
+      </div>
+      <div class="arrival-item">
+        <h3>The lounge</h3>
+        <p>A quiet room. Coffee. A delivery specialist on hand. No queue, no counter, no paperwork to chase.</p>
+      </div>
+      <div class="arrival-item">
+        <h3>The country</h3>
+        <p>Sweden. On your own clock, in your own car. Stockholm in four hours. The Lofoten ferry in two days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 06 PULL QUOTE ───────────────────────────────────────────────── -->
+<section class="pull reveal">
+  <span class="num">vi — The argument</span>
+  <blockquote>Two cars is one <em>too many</em>.</blockquote>
+  <p class="credit">Members who travel between continents twice a year or more avoid duplicate ownership, duplicate insurance, and the indignity of long-term parking. The Portal is built for the small group of owners who already live on both sides of the water.</p>
+</section>
+
+<!-- ─── detail strip ───────────────────────────────────────────────── -->
+<section class="detail-strip reveal">
+  <div class="img"><img src="/assets/detail.jpg" alt="A leather key fob, a folded boarding pass, and a small enamel pin on bone-white linen"></div>
+  <div class="copy">
+    <span class="num">A small kit</span>
+    <h3>A fob, a <em>boarding pass</em>, a quiet welcome.</h3>
+    <p>Each membership year, a small kit. Two boarding-pass holders. A spare leather fob. An enamel pin in deep navy. The point is not the objects. The point is the routine.</p>
+  </div>
+</section>
+
+<!-- ─── 07 CTA ──────────────────────────────────────────────────────── -->
+<section class="cta reveal" id="interest">
+  <div class="narrow">
+    <span class="num">vii — Concept inquiry</span>
+    <h2>A concept. <em>Not yet</em> a product.</h2>
+    <p>The Portal is a proposal — drafted as a fan pitch to the Volvo Overseas Delivery team. If you are a Volvo owner, a Volvo employee, or just curious about extending the program into something recurring, leave a note. We are collecting interest.</p>
+    <div class="cta-buttons">
+      <a href="mailto:hello@theportal.example?subject=The%20Portal%20%E2%80%94%20Register%20interest" class="btn btn-primary">
+        Register interest
+        <svg class="arr" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M2 7h10M8 3l4 4-4 4"/>
+        </svg>
+      </a>
+      <a href="https://www.volvocars.com/us/l/osd-tourist/" target="_blank" rel="noopener" class="btn btn-ghost">
+        Read the existing OSD program
+        <svg class="arr" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M5 9l6-6M11 3v6M11 3H5"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── arc divider ──────────────────────────────────────────────────── -->
+<div class="arc-divider" aria-hidden="true" style="padding-top:56px;padding-bottom:24px;">
+  <svg viewBox="0 0 480 28">
+    <circle cx="6" cy="22" r="3"/>
+    <circle cx="474" cy="22" r="3"/>
+    <path d="M6 22 Q 240 -10, 474 22"/>
+  </svg>
+</div>
+
+<footer>
+  <div class="wrap row">
+    <div class="col-brand">
+      <svg class="arc" viewBox="0 0 36 18" aria-hidden="true">
+        <circle cx="4" cy="15" r="1.8"/>
+        <circle cx="32" cy="15" r="1.8"/>
+        <path d="M4 15 Q 18 -3, 32 15"/>
+      </svg>
+      <span class="tag">The Portal — a speculative bi-continental membership concept. Not affiliated with Volvo Cars. A fan proposal, drafted for conversation.</span>
+    </div>
+    <div class="colophon">
+      <div>Concept · Drafted 2026</div>
+      <div><a href="https://www.volvocars.com/us/l/osd-tourist/">Existing OSD program ↗</a></div>
+      <div><a href="#interest">Register interest</a></div>
+    </div>
+    <div class="made">Made for @marmo · 2026-05-10</div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#cfcfcf;font:11px/1 'Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+</body>
+</html>
